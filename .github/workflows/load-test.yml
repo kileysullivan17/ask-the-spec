@@ -1,0 +1,45 @@
+# Simulated load test, run by hand from the Actions tab. Sends the questions in
+# loadtest/questions.json to the live site, paced under the per-visitor limit,
+# tagged "sim" so they never mix with real visitors in Langfuse. A full run
+# (160 questions, one every 95 seconds) takes a little over four hours.
+
+name: Load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Deployment to load test
+        default: https://ask.kileysullivan.com
+      limit:
+        description: How many questions (blank for all)
+        default: ""
+      interval_s:
+        description: Seconds between questions (95 stays under 40 an hour)
+        default: "95"
+
+permissions:
+  contents: read
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Run
+        env:
+          ASK_BASE_URL: ${{ inputs.base_url }}
+          LIMIT: ${{ inputs.limit }}
+          INTERVAL_S: ${{ inputs.interval_s }}
+        run: node loadtest/run.mjs
+      - name: Keep the raw results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: load-test-results
+          path: loadtest/results/
+          if-no-files-found: ignore

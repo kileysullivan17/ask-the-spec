@@ -35,8 +35,13 @@ export default async function handler(req, res) {
   try {
     // ?debug=1 adds chunk ids and scores for the evaluation runner. No secrets in it.
     // It also labels the trace "eval", so evaluation runs can be filtered out.
+    // ?sim=1 labels the trace "sim" for the simulated load test (loadtest/), so
+    // simulated traffic never mixes with real visitors' numbers. It changes
+    // nothing else: same answer, same limits.
     const withDebug = String(req.query?.debug || "") === "1";
-    const { status, answer, citations, debug } = await ask(question, { source: withDebug ? "eval" : "web" });
+    const sim = String(req.query?.sim || "") === "1";
+    const source = withDebug ? "eval" : sim ? "sim" : "web";
+    const { status, answer, citations, debug } = await ask(question, { source });
     res.setHeader("cache-control", "no-store");
     return res.status(200).json(withDebug ? { status, answer, citations, debug } : { status, answer, citations });
   } catch (err) {

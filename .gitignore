@@ -4,3 +4,4 @@ data/index.json
 .env*
 eval/results/*.tmp
 eval/results/promptfoo-*.json
+loadtest/results/
