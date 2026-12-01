@@ -109,6 +109,10 @@ docker run -p 8080:8080 -e VOYAGE_API_KEY=... -e ANTHROPIC_API_KEY=... -e BANNED
 
 On `main`, a second job deploys it to Google Cloud Run: it builds the embedding index (so instances serve at once instead of embedding the spec on each cold start), pushes the image to Artifact Registry, deploys with the keys read from Secret Manager, then checks the live service's health and a guardrail refusal. GitHub signs in to Google Cloud without a stored key, through Workload Identity Federation limited to this repository's `main` branch. The service scales to zero and is capped at two instances. One-time setup: `scripts/gcp-setup.sh`, run in Cloud Shell. Traces from each host are labeled (`host: cloud-run` or `vercel`), so the two can be compared in Langfuse.
 
+### Operations log and load test
+
+`docs/operations-log.md` records what the eval gate, tracing and deploy checks caught after launch, with links to the runs and pull requests. `loadtest/` holds a simulated load test: 160 questions written the way visitors ask them (specific, casual, vague, multi-part, off-topic, withheld-value and adversarial), none taken from the eval set. It runs by hand from the Actions tab (`.github/workflows/load-test.yml`), paced under the per-visitor limit, and every question is tagged `sim` in Langfuse so simulated traffic never mixes with real visitors. It measures response time, answered and refused counts, and errors; cost per question comes from the `sim` traces.
+
 ### MCP server
 
 `https://ask.kileysullivan.com/mcp` serves the same spec over Streamable HTTP. It is stateless (one server per request, no sessions) and needs no sign-in. Code: `api/mcp.js` (HTTP, CORS, rate limit) and `lib/mcp-server.mjs` (the tools).
