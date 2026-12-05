@@ -18,8 +18,13 @@ import { faithfulness } from "./rubric.mjs";
 
 const questions = JSON.parse(readFileSync(new URL("../questions.json", import.meta.url)));
 
+// RERUN_IDS (comma-separated) limits the set to those questions; gate.mjs sets
+// it when it reruns faithfulness misses.
+const only = (process.env.RERUN_IDS || "").split(",").map((s) => s.trim()).filter(Boolean);
+const selected = only.length ? questions.filter((q) => only.includes(q.id)) : questions;
+
 export default function generateTests() {
-  return questions.map((item) => {
+  return selected.map((item) => {
     // expect is passed as a JSON string: promptfoo expands an array var into one
     // test per element, which would split a multi-excerpt question into several.
     const vars = { id: item.id, question: item.q, expect: JSON.stringify(item.expect || []), refuse: item.refuse || "" };

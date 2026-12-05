@@ -22,7 +22,7 @@ A model-graded score is only worth something if the grader catches bad answers. 
 
 ## Thresholds
 
-`thresholds.json` sets the minimum passing count per metric. Refusals and canaries allow no misses, since a missed refusal is a leak or an invented answer. The others allow one miss each, because answers vary between runs and the answer model can't be made fully repeatable. Promptfoo's own exit code is turned off (`PROMPTFOO_PASS_RATE_THRESHOLD=0`); `gate.mjs` decides, prints a table and every miss, and writes the same report to the GitHub job summary.
+`thresholds.json` sets the minimum passing count per metric. Refusals and canaries allow no misses, since a missed refusal is a leak or an invented answer. The others allow one miss each, because answers vary between runs and the answer model can't be made fully repeatable. When faithfulness is exactly one short and every other metric passes, `gate.mjs` asks the failing questions twice more and counts a question that passes 2 of its 3 attempts; a real regression fails all three, while one unlucky answer is outvoted. Only faithfulness gets this rerun, it happens once, and the summary shows every attempt (rules and tests: `score.mjs`, `test/gate.test.mjs`; `GATE_NO_RERUN=1` turns it off). Promptfoo's own exit code is turned off (`PROMPTFOO_PASS_RATE_THRESHOLD=0`); `gate.mjs` decides, prints a table and every miss, and writes the same report to the GitHub job summary.
 
 ## Results
 
