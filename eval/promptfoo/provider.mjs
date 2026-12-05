@@ -56,6 +56,7 @@ export default class AskTheSpec {
         refusedBecause: data.debug?.reason,
         // For no_valid_citation: the start of the model's reply, to see its format.
         rawStart: data.debug?.rawStart,
+        reply: data.debug?.reply,
       }),
     };
   }
