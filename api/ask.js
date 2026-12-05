@@ -2,6 +2,7 @@
 // Best-effort per-visitor rate limit; the real backstop is the monthly spend
 // limit set in the Anthropic and Voyage consoles.
 
+import { timingSafeEqual } from "node:crypto";
 import { ask, MAX_QUESTION } from "../lib/answer.mjs";
 
 const WINDOW_MS = 60 * 60 * 1000;
@@ -16,13 +17,27 @@ function limited(ip) {
   return recent.length > PER_WINDOW;
 }
 
+// The eval gate sends more than PER_WINDOW questions from one runner (46 as of
+// 2026-12-04; the production gate hit 429 on its last two). It proves who it is
+// with Vercel's automation bypass secret, which Vercel sets in every deployment
+// as VERCEL_AUTOMATION_BYPASS_SECRET (EVAL_TOKEN overrides it on other hosts).
+// Only the per-visitor limit is skipped; the monthly spend limit still holds.
+export function isEvalRunner(req) {
+  const expected = process.env.EVAL_TOKEN || process.env.VERCEL_AUTOMATION_BYPASS_SECRET || "";
+  const given = String(req.headers["x-eval-token"] || "");
+  if (!expected || !given) return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("allow", "POST");
     return res.status(405).json({ error: "POST only" });
   }
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  if (limited(ip)) {
+  if (!isEvalRunner(req) && limited(ip)) {
     return res.status(429).json({ error: "That's a lot of questions in an hour. Try again later." });
   }
   const question = typeof req.body === "object" ? req.body?.question : undefined;
