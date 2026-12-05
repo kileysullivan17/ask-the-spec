@@ -24,6 +24,9 @@ export default class AskTheSpec {
     // Vercel previews sit behind Deployment Protection; this header lets CI through.
     if (process.env.VERCEL_AUTOMATION_BYPASS_SECRET) {
       headers["x-vercel-protection-bypass"] = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+      // The same secret lets the app skip its per-visitor limit for the gate,
+      // which asks more questions in a run than that limit allows.
+      headers["x-eval-token"] = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
     }
     let res;
     try {

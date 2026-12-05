@@ -67,3 +67,5 @@ Baseline run: retrieval 32 of 35, citation 31 of 35. After the fix, three runs i
 
 **The deploy check's question is no longer counted as a visitor.** The question the Cloud Run deploy check asks after each deploy was tagged `web`. It is now tagged `check`.
 
+**Caught: the gate outgrew the site's own rate limit.** After the merge, the gate on the live site scored every answer correctly, but its last two questions got HTTP 429. The site allows 40 questions an hour from one address, and the gate now asks 46 from one runner. Previews had passed because each new deployment starts its count at zero. The gate now identifies itself with Vercel's automation bypass secret, which Vercel already places in every deployment, and only those requests skip the per-visitor limit. The monthly spend limit still applies to them. [Failed run](https://github.com/kileysullivan17/ask-the-spec/actions/runs/47492826311)
+
