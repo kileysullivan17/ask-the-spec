@@ -51,6 +51,9 @@ export default class AskTheSpec {
         cited,
         retrieved: data.debug?.retrieved || [],
         bestDense: data.debug?.bestDense,
+        // Why a question was refused (low_score, model, no_valid_citation, ...),
+        // printed beside each miss by gate.mjs.
+        refusedBecause: data.debug?.reason,
       }),
     };
   }
