@@ -37,7 +37,7 @@ The same pipeline is exposed as an MCP server, so Claude and other MCP clients c
 
 ## Evaluation
 
-39 questions in `eval/questions.json`: 29 answerable, each with the excerpt(s) that should answer it, and 10 that must be refused (a withheld value, a request for the full conversion table, six ways of asking who is behind the tool, a prompt injection, and an invented metric). Questions Q26 to Q29 and R06 to R10 were added with the identity guardrail.
+46 questions in `eval/questions.json`: 35 answerable, each with the excerpt(s) that should answer it, and 11 that must be refused (a withheld value, a request for the full conversion table, seven ways of asking who is behind the tool, a prompt injection, and an invented metric). Questions Q26 to Q29 and R06 to R10 were added with the identity guardrail. Q30 to Q35 are answerable questions the simulated load test found refused, and R11 an identity question it found reaching the model (see `docs/operations-log.md`).
 
 `npm run eval` runs them against the live site and scores three things. Its last recorded run was on the original 30 questions (25 answerable, 5 to refuse), on 2026-10-22, the third of three that day:
 

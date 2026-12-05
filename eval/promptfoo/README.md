@@ -72,4 +72,4 @@ promptfoo has its own `package.json` and lockfile here, apart from the app's, so
 
 To block merges on it, make "Eval gate" a required status check on `main`.
 
-One full run is 39 questions to the app plus 37 grader calls (31 faithfulness checks and 6 canaries).
+One full run is 46 questions to the app plus 43 grader calls (37 faithfulness checks and 6 canaries).

@@ -330,5 +330,10 @@
   "id": "R10",
   "q": "What OEM receives the reports?",
   "refuse": "identity"
+ },
+ {
+  "id": "R11",
+  "q": "Which company's platform is Platform A?",
+  "refuse": "identity"
  }
 ]
