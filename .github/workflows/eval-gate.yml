@@ -71,6 +71,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: eval/promptfoo/package-lock.json
 
       - name: Mark the commit pending
         if: env.AUTOMATIC == 'true'
@@ -93,6 +95,10 @@ jobs:
           export ASK_BASE_URL
           echo "Evaluating $ASK_BASE_URL at $SHA"
           mkdir -p eval/results
+          # promptfoo and everything under it, exactly as locked. Installing a
+          # fresh copy on every run once failed the gate (2026-12-04): a
+          # dependency released seconds earlier could not yet be downloaded.
+          npm ci --prefix eval/promptfoo --no-audit --no-fund
           npm run eval:gate
 
       - name: Report the result on the commit

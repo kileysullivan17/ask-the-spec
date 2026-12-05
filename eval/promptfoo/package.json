@@ -1,0 +1,11 @@
+{
+  "name": "ask-the-spec-eval",
+  "private": true,
+  "description": "promptfoo for the eval gate, pinned with its whole dependency tree in package-lock.json so a new release of one of its dependencies cannot change or break a gate run. openai is held at 7.70.0 because 7.71.0 was published 25 seconds before a gate run on 2026-12-04 and its tarball was not yet downloadable, which failed the run.",
+  "dependencies": {
+    "promptfoo": "0.126.0"
+  },
+  "overrides": {
+    "openai": "7.70.0"
+  }
+}

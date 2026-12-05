@@ -53,11 +53,14 @@ The Vercel figures held on three consecutive runs before the change was merged.
 ## Running it
 
 ```
+npm run eval:install                                                      # once: promptfoo, as locked
 ANTHROPIC_API_KEY=... npm run eval:gate                                   # live site
 ANTHROPIC_API_KEY=... ASK_BASE_URL=https://<preview-url> npm run eval:gate  # a preview
 ```
 
-`npm run eval:canaries` and `npm run eval:pf` run the two halves alone. `npx promptfoo@0.126.0 view` opens the results in promptfoo's viewer.
+`npm run eval:canaries` and `npm run eval:pf` run the two halves alone. `eval/promptfoo/node_modules/.bin/promptfoo view` opens the results in promptfoo's viewer.
+
+promptfoo has its own `package.json` and lockfile here, apart from the app's, so Vercel never installs it and every gate run uses the same dependency tree. Until 2026-12-04 each run installed promptfoo fresh with `npx`, which picked up the newest release of anything under it; one run failed because a dependency released 25 seconds earlier could not yet be downloaded.
 
 ## In CI
 
