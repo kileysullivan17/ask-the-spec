@@ -38,7 +38,7 @@ for (const r of rows) {
         answer = out.answer || "";
         // Retrieval diagnostics, so a miss can be traced without the artifact.
         if (out.retrieved) {
-          diag = `refused because: ${out.refusedBecause || "not refused"}; best dense ${out.bestDense}; retrieved ${out.retrieved.join(", ")}`;
+          diag = `refused because: ${out.refusedBecause || "not refused"}; best dense ${out.bestDense}; retrieved ${out.retrieved.join(", ")}${out.rawStart ? `; reply began: ${JSON.stringify(out.rawStart)}` : ""}`;
         }
       } catch {}
       misses.push({ id, metric: m, q: r.vars?.question ?? r.testCase?.description, answer, reason: c.reason, diag });
