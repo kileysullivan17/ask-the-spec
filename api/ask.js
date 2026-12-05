@@ -38,9 +38,12 @@ export default async function handler(req, res) {
     // ?sim=1 labels the trace "sim" for the simulated load test (loadtest/), so
     // simulated traffic never mixes with real visitors' numbers. It changes
     // nothing else: same answer, same limits.
+    // ?check=1 labels the trace "check" for the question the Cloud Run deploy
+    // check asks after every deploy, so it is not counted as a visitor.
     const withDebug = String(req.query?.debug || "") === "1";
     const sim = String(req.query?.sim || "") === "1";
-    const source = withDebug ? "eval" : sim ? "sim" : "web";
+    const check = String(req.query?.check || "") === "1";
+    const source = withDebug ? "eval" : sim ? "sim" : check ? "check" : "web";
     const { status, answer, citations, debug } = await ask(question, { source });
     res.setHeader("cache-control", "no-store");
     return res.status(200).json(withDebug ? { status, answer, citations, debug } : { status, answer, citations });

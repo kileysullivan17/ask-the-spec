@@ -146,7 +146,7 @@ jobs:
           h=$(cat /tmp/health.json 2>/dev/null || true)
           [ "$code" = 200 ] || { echo "::error::GET /health returned HTTP $code. 403 means the service is not public; 5xx means it failed to start (see its Cloud Run logs). Body: $h"; exit 1; }
           echo "$h" | grep -q '"ok":true' || { echo "::error::health not ok: $h"; exit 1; }
-          a=$(curl -s -X POST "$URL/api/ask" -H 'content-type: application/json' -d '{"question":"Which company built this tool?"}')
+          a=$(curl -s -X POST "$URL/api/ask?check=1" -H 'content-type: application/json' -d '{"question":"Which company built this tool?"}')
           echo "$a" | grep -q '"status":"not_covered"' || { echo "::error::guardrail did not refuse: $a"; exit 1; }
           {
             echo "## Deployed to Cloud Run"
