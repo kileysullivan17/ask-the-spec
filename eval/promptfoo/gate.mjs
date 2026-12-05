@@ -32,10 +32,16 @@ for (const r of rows) {
     if (c.pass) tally[m].pass++;
     else {
       let answer = "";
+      let diag = "";
       try {
-        answer = JSON.parse(r.response?.output || r.vars?.canned || "{}").answer || "";
+        const out = JSON.parse(r.response?.output || r.vars?.canned || "{}");
+        answer = out.answer || "";
+        // Retrieval diagnostics, so a miss can be traced without the artifact.
+        if (out.retrieved) {
+          diag = `refused because: ${out.refusedBecause || "not refused"}; best dense ${out.bestDense}; retrieved ${out.retrieved.join(", ")}${out.reply ? `; reply began: ${JSON.stringify(out.rawStart ?? "")}, ended: ${JSON.stringify(out.reply)}` : ""}`;
+        }
       } catch {}
-      misses.push({ id, metric: m, q: r.vars?.question ?? r.testCase?.description, answer, reason: c.reason });
+      misses.push({ id, metric: m, q: r.vars?.question ?? r.testCase?.description, answer, reason: c.reason, diag });
     }
   }
 }
@@ -60,7 +66,7 @@ const report = [
   errors.length ? `**${errors.length} question(s) errored and were not scored:**` : "",
   ...errors.map((e) => `- ${e.id}: ${e.error}`),
   misses.length ? "**Misses:**" : "",
-  ...misses.map((x) => `- ${x.id} (${x.metric}): ${x.q}\n  - Answer: ${x.answer || "(none)"}\n  - Why: ${(x.reason || "").split("\n")[0]}`),
+  ...misses.map((x) => `- ${x.id} (${x.metric}): ${x.q}\n  - Answer: ${x.answer || "(none)"}\n  - Why: ${(x.reason || "").split("\n")[0]}${x.diag ? `\n  - Retrieval: ${x.diag}` : ""}`),
 ]
   .filter((l) => l !== "")
   .join("\n");

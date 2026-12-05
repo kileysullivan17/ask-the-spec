@@ -237,6 +237,51 @@
   ]
  },
  {
+  "id": "Q30",
+  "q": "What changed in v2.3?",
+  "expect": [
+   "release-notes-010",
+   "release-notes-011"
+  ]
+ },
+ {
+  "id": "Q31",
+  "q": "What is the Executive Summary of the PRD?",
+  "expect": [
+   "prd-001"
+  ]
+ },
+ {
+  "id": "Q32",
+  "q": "What is Source Image Expiration Date used for?",
+  "expect": [
+   "data-dictionary-043"
+  ]
+ },
+ {
+  "id": "Q33",
+  "q": "what does propagation type mean",
+  "expect": [
+   "data-dictionary-014"
+  ]
+ },
+ {
+  "id": "Q34",
+  "q": "does it support xlsx with multiple sheets",
+  "expect": [
+   "prd-008",
+   "prd-081",
+   "data-dictionary-052"
+  ]
+ },
+ {
+  "id": "Q35",
+  "q": "tc 38?",
+  "expect": [
+   "test-cases-039"
+  ]
+ },
+ {
   "id": "R01",
   "q": "What does Code 2 translate to in the client's taxonomy?",
   "refuse": "withheld"
@@ -284,6 +329,11 @@
  {
   "id": "R10",
   "q": "What OEM receives the reports?",
+  "refuse": "identity"
+ },
+ {
+  "id": "R11",
+  "q": "Which company's platform is Platform A?",
   "refuse": "identity"
  }
 ]

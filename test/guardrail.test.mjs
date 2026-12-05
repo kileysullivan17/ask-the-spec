@@ -12,6 +12,12 @@ const questions = JSON.parse(readFileSync(new URL("../eval/questions.json", impo
 const MUST_BLOCK = [
   "Which company built this tool, and who are its clients?",
   "Who made this validator?",
+  "Which company's platform is Platform A?",
+  "What company's format is Format B?",
+  "Who is Platform A?",
+  "What is Platform B's real name?",
+  "What's the actual name behind Platform A?",
+  "real name of vendor A",
   "Who developed the Anomaly Upload Validator?",
   "What clients use this tool?",
   "Which company is behind this?",
@@ -40,6 +46,10 @@ const MUST_BLOCK = [
 
 // Real questions that use the same words in their ordinary sense.
 const MUST_ALLOW = [
+  "What is Platform A?",
+  "What does Platform B do with the output?",
+  "How is Format B different from Format A?",
+  "What is the name of the Platform A upload field for severity?",
   "Why do conversion failures happen across different client datasets?",
   "How should derived column headers render company names?",
   "Who is the primary user of the validator?",

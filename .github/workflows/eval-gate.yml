@@ -71,6 +71,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: eval/promptfoo/package-lock.json
 
       - name: Mark the commit pending
         if: env.AUTOMATIC == 'true'
@@ -93,6 +95,8 @@ jobs:
           export ASK_BASE_URL
           echo "Evaluating $ASK_BASE_URL at $SHA"
           mkdir -p eval/results
+          # eval:gate first installs promptfoo exactly as locked in
+          # eval/promptfoo/package-lock.json (npm run eval:install).
           npm run eval:gate
 
       - name: Report the result on the commit
