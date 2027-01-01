@@ -62,6 +62,7 @@ test("the same words without a spec id stay ordinary", () => {
     // Non-functional requirements are NFR-01 to NFR-08, never FR.
     "non-functional requirement 2.3",
     "nonfunctional requirement 2.3",
+    "non  functional requirement 2.3",
   ];
   for (const q of ordinary) assert.deepEqual(idsIn(q), [], q);
 });
@@ -76,6 +77,20 @@ test("an id written out in words puts its own excerpt first", () => {
   assert.match(first("Tell me about user story 12"), /^US-12\b/);
   const release = retrieve(index, bm, "What changed in version 2.3?", [1, 1]).hits[0].chunk;
   assert.ok(startsWithId(release.label, "v2.3") || startsWithId(release.section, "v2.3"));
+});
+
+test("only a certain id lets a question past the low-score refusal", () => {
+  const index = { chunks: all.map((c) => ({ ...c, vector: [1, 1] })) };
+  const bm = buildBm25(index.chunks);
+  const matched = (q) => retrieve(index, bm, q, [1, 1]).idMatched;
+  for (const q of ["tc 38?", "v2.3", "test case 38", "user story 12"]) assert.equal(matched(q), true, q);
+  for (const q of [
+    "Does it work with Python version 3.1?",
+    "When did Android release 2.3 come out?",
+    "memory requirement 1.5 GB",
+  ]) {
+    assert.equal(matched(q), false, q);
+  }
 });
 
 test("a short id does not match a longer one", () => {
